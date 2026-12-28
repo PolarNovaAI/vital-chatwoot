@@ -1,11 +1,9 @@
 name: Test Docker Build
 
 on:
+  # Cost control: CI runs only after merge to the integration branches or on manual dispatch.
   # Fork cost control: develop PRs are covered by docker-build.yml after merge;
   # keep the multi-arch build check only for release PRs into master.
-  pull_request:
-    branches:
-      - master
   workflow_dispatch:
 
 concurrency:

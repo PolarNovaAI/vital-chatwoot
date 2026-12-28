@@ -2,11 +2,11 @@ name: Run Chatwoot CE spec
 permissions:
   contents: read
 on:
+  # Cost control: CI runs only after merge to the integration branches or on manual dispatch.
   push:
     branches:
       - develop
       - master
-  pull_request:
   workflow_dispatch:
 
 concurrency:
