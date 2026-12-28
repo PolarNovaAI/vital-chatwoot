@@ -4,13 +4,9 @@
 
 name: Publish Chatwoot EE docker images
 
+# Manual only: Coolify runs ghcr.io/nehilor/vital-chatwoot:develop-ce (CE image from
+# publish_foss_docker.yml). Nothing deploys the EE image, so it is not rebuilt on push.
 on:
-  push:
-    branches:
-      - develop
-      - master
-    tags:
-      - v*
   workflow_dispatch:
 
 env:
