@@ -8,6 +8,10 @@ on:
     branches:
       - develop
 
+concurrency:
+  group: frontend-fe-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 

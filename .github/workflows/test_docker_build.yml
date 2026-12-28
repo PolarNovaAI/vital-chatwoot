@@ -1,11 +1,16 @@
 name: Test Docker Build
 
 on:
+  # Fork cost control: develop PRs are covered by docker-build.yml after merge;
+  # keep the multi-arch build check only for release PRs into master.
   pull_request:
     branches:
-      - develop
       - master
   workflow_dispatch:
+
+concurrency:
+  group: test-docker-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
