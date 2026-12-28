@@ -2,12 +2,16 @@ name: Run Chatwoot CE spec
 permissions:
   contents: read
 on:
+  # Cost control: CI runs only after merge to the integration branches or on manual dispatch.
   push:
     branches:
       - develop
       - master
-  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: foss-spec-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   # Separate linting jobs for faster feedback

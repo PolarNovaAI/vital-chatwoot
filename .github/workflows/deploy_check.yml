@@ -3,8 +3,10 @@
 ## deployment url will be of the form chatwoot-pr-<pr_number>.herokuapp.com
 name: Deploy Check
 
+# Fork cost control: upstream Heroku review apps (chatwoot-pr-N.herokuapp.com)
+# do not exist for this fork, so the job failed after ~40 min on every PR.
 on:
-  pull_request:
+  workflow_dispatch:
 
 # If two pushes happen within a short time in the same PR, cancel the run of the oldest push
 concurrency:

@@ -1,14 +1,19 @@
 name: Build Chatwoot Image
 
+# Manual only: the :latest tag is not used by any deployment (Coolify runs
+# :develop-ce, published by publish_foss_docker.yml), so it is not rebuilt on push.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - develop
+
+# Queue image publishes (never cancel a push to GHCR mid-flight).
+concurrency:
+  group: docker-build-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   docker:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     permissions:
       contents: read
@@ -34,3 +39,5 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/nehilor/vital-chatwoot:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

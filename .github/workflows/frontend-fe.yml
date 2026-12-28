@@ -1,12 +1,15 @@
 name: Frontend Lint & Test
 
 on:
+  # Cost control: CI runs only after merge to the integration branches or on manual dispatch.
   push:
     branches:
       - develop
-  pull_request:
-    branches:
-      - develop
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-fe-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
